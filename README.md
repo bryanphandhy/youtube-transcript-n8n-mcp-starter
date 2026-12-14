@@ -6,7 +6,11 @@ Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into str
   <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-RWTMNgURMzuIdquui-CnVdF9KBG4-viral_outliers_visual.png" alt="YouTube Viral Outlier Radar & Quote Search Preview" width="100%" />
 </p>
 
-Powered by [**YouTube Transcripts, Shorts & Video Intel on Apify Store**](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel) (256 MB RAM container, 50 channel videos + transcripts + exact likes & publish dates in `21.3s`, 3h40m podcast translated to `.SRT` + Markdown + 123 RAG chunks in `16.8s`, and `$0` charged on failed, private, or filtered videos). Apify's free plan includes `$5/month` credit (~2,500 videos/month free to test).
+Powered by [**YouTube Transcripts & Shorts Scraper on Apify Store**](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel) (256 MB RAM container, 50 channel videos + transcripts + exact likes & publish dates in `21.3s`, 3h40m podcast translated to `.SRT` + Markdown + 123 RAG chunks in `16.8s`, and `$0` charged on failed, private, or filtered videos). Apify's free plan includes `$5/month` credit (~2,500 videos/month free to test).
+
+- **60-Second Live Walkthrough (YouTube):** [Watch 50 Videos + Shorts Scanned in 21.3s](https://www.youtube.com/watch?v=_wmToAV1i-8) ([Shorts](https://www.youtube.com/shorts/_wmToAV1i-8))
+- **Full Benchmark Deep-Dive (Medium):** [I Scanned 50 @Apify YouTube Videos in 21 Seconds (98.9 MB RAM) — Here’s What Actually Went Viral](https://medium.com/@bryanphandhy/i-scanned-50-apify-youtube-videos-in-21-seconds-98-9-mb-ram-heres-what-actually-went-viral-48ca8877e6d3)
+- **Open 50-Video Benchmark Dataset (Hugging Face, MIT):** [bryanphandhy/youtube-viral-outliers-transcripts-benchmark](https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark)
 
 <p align="center">
   <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-RWTMNgURMzuIdquui-yKrivGE1nk-workflow_all_inclusive.png" alt="3-Step Pipeline and All-Inclusive Tiered Pricing" width="100%" />
@@ -108,6 +112,6 @@ Monitor competitor channels weekly, flag breakout videos (`>= 2.5x` above channe
 
 ## Pricing & License
 
-- **Run on Apify Store (`$5/mo` Free Credit = ~2,500 videos):** [YouTube Transcripts, Shorts & Video Intel](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel)
+- **Run on Apify Store (`$5/mo` Free Credit = ~2,500 videos):** [YouTube Transcripts & Shorts Scraper](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel)
 - **All-Inclusive Tiered Pricing:** `$2.00` (Free) -> `$1.80` (Bronze) -> `$1.60` (Silver) -> `$1.40` (Gold+) per 1,000 extracted videos. Exact likes, dates, Shorts, translation, Viral Outliers, and Quote Search are all included with zero add-on fees. Failed, private, or filtered videos cost `$0`.
 - **License:** MIT
