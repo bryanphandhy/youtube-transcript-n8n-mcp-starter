@@ -39,10 +39,10 @@ def main() -> None:
     run_input = {
         "maxResults": args.max,
         "includeTranscript": True,
-        "quoteSearchTerms": terms,
+        "searchInTranscript": terms,
         "onlyMatchingQuotes": True,
-        "computeViralOutliers": True,
-        "channelContentScope": "videos_and_shorts",
+        "channelContentType": "videos_and_shorts",
+        "sortOutputBy": "outlier_desc",
     }
     if args.query:
         run_input["searchQueries"] = [args.query]
