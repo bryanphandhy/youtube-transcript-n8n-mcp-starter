@@ -1,17 +1,39 @@
-# YouTube Transcripts, Viral Outliers & Quote Search — n8n, MCP & AI Starter Kit
+# YouTube Transcripts, Viral Outliers & Quote Search: n8n, MCP, GEO & Obsidian Starter Kit
 
-> **Turn any YouTube video, Short, channel, playlist, or 3-hour podcast into clean Obsidian/NotebookLM Markdown, `.SRT`/`.VTT` subtitles (130+ languages), RAG chunks, clickable quote timestamps, and VidIQ-style Viral Outlier scores.**
+Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into structured Obsidian/NotebookLM Markdown, translated `.SRT`/`.VTT` subtitles (130+ languages), sentence-aware RAG chunks, clickable spoken-quote timestamps, and VidIQ-style Viral Outlier scores.
 
-Powered by [**YouTube Transcripts, Shorts & Video Intel on Apify Store**](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel) — runs in **256 MB RAM**, extracts **50 videos + transcripts + exact likes & dates in 21.3s**, translates a **3h40m podcast (`55,000+` words) in 16.8s**, and charges **`$0` on failed or filtered videos** (Apify's Free plan includes `$5/month` credit — enough to test ~2,500 videos free).
+<p align="center">
+  <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-RWTMNgURMzuIdquui-CnVdF9KBG4-viral_outliers_visual.png" alt="YouTube Viral Outlier Radar & Quote Search Preview" width="100%" />
+</p>
+
+Powered by [**YouTube Transcripts, Shorts & Video Intel on Apify Store**](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel) (256 MB RAM container, 50 channel videos + transcripts + exact likes & publish dates in `21.3s`, 3h40m podcast translated to `.SRT` + Markdown + 123 RAG chunks in `16.8s`, and `$0` charged on failed, private, or filtered videos). Apify's free plan includes `$5/month` credit (~2,500 videos/month free to test).
+
+<p align="center">
+  <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-RWTMNgURMzuIdquui-yKrivGE1nk-workflow_all_inclusive.png" alt="3-Step Pipeline and All-Inclusive Tiered Pricing" width="100%" />
+</p>
 
 ---
 
-## 1. One-Line `curl` to Obsidian / NotebookLM / Claude (`format=md`)
+## Included Templates & Ready-to-Run Scripts
 
-Stream any YouTube video directly as clean YAML Markdown (just like `r.jina.ai` for YouTube!):
+| Path | Use Case | What It Does |
+| :--- | :--- | :--- |
+| [`obsidian/youtube_to_vault.sh`](./obsidian/youtube_to_vault.sh) | Obsidian / Claude Code / NotebookLM Vault | Drops any YouTube lecture or 3h podcast straight into `~/vault/raw/*.md` with YAML frontmatter, clickable chapters, and clean transcript text. |
+| [`geo/brand_mention_monitor.py`](./geo/brand_mention_monitor.py) | GEO & Brand Mention Tracking | Scans YouTube videos & Shorts for exact spoken brand/competitor mentions inside transcripts (`onlyMatchingQuotes: true` = `$0` charged on non-matching videos). |
+| [`n8n/youtube_viral_outlier_radar.json`](./n8n/youtube_viral_outlier_radar.json) | n8n Competitor Monitoring | Importable 4-node n8n workflow detecting `>= 2.5x` viral breakout videos + spoken quotes every week. |
+| [`mcp/claude_cursor_mcp.json`](./mcp/claude_cursor_mcp.json) | Claude Desktop / Cursor / Windsurf MCP | Zero-code MCP config giving AI coding agents direct access to YouTube transcripts, translation, and channel outlier intelligence. |
+| [`examples/python_viral_outliers.py`](./examples/python_viral_outliers.py) | Python SDK Automation | Runs channel outlier + quote extraction via `apify-client` and prints top breakout videos. |
+| [`examples/curl_to_obsidian.sh`](./examples/curl_to_obsidian.sh) | Standby HTTP 1-Liners | Streams raw Markdown (`?format=md`), translated `.SRT` (`?format=srt`), or spoken quote matches (`search-quotes`). |
+| [`data_drop/apify_channel_outliers_report.md`](./data_drop/apify_channel_outliers_report.md) | Live Benchmark Data Drop | Real 21.3-second analysis of 50 videos & Shorts on `@Apify` (`389.72x` top outlier, 416 timestamped quotes). |
+
+---
+
+## 1. One-Line `curl` to Obsidian / Claude Code Vault (`format=md`)
+
+Stream any YouTube video or 3-hour podcast straight into clean YAML Markdown:
 
 ```bash
-# Pipe any YouTube video straight into a clean Obsidian / NotebookLM Markdown note
+# Drop any YouTube video straight into an Obsidian / Claude Code knowledge vault
 curl "https://contemporary-bluesky--youtube-fast-transcripts-intel.apify.actor/extract?url=https://youtu.be/dQw4w9WgXcQ&format=md" \
   -H "Authorization: Bearer $APIFY_TOKEN" > video_notes.md
 
@@ -24,22 +46,39 @@ curl "https://contemporary-bluesky--youtube-fast-transcripts-intel.apify.actor/s
   -H "Authorization: Bearer $APIFY_TOKEN"
 ```
 
+Or use the batch vault script:
+
+```bash
+export APIFY_TOKEN="your_token_here"
+bash obsidian/youtube_to_vault.sh "https://www.youtube.com/watch?v=69lmLakvDdE" ~/vault/raw
+```
+
 ---
 
-## 2. One-Click n8n Workflow (`n8n/youtube_viral_outlier_radar.json`)
+## 2. GEO Spoken Brand Mention Monitor (`geo/brand_mention_monitor.py`)
 
-Automatically monitor competitor YouTube channels every week, detect **Viral Outlier videos (`>= 2.5×` above channel median views)**, search transcripts for your keywords, and generate an executive Markdown summary:
+Most YouTube product recommendations happen inside a 45-minute podcast or tutorial, never in the video title. This script scans niche videos/channels and returns only videos where your target terms were actually spoken (`onlyMatchingQuotes: true`), with clickable `youtu.be/ID?t=SEC` jump links:
+
+```bash
+pip install apify-client
+export APIFY_TOKEN="your_token_here"
+python geo/brand_mention_monitor.py --query "best MCP servers for Claude" --terms "Apify,Claude Code,n8n" --max 25
+```
+
+---
+
+## 3. One-Click n8n Workflow (`n8n/youtube_viral_outlier_radar.json`)
+
+Monitor competitor channels weekly, flag breakout videos (`>= 2.5x` above channel median views), extract matching spoken quotes, and send a clean Markdown digest:
 
 1. Download [`n8n/youtube_viral_outlier_radar.json`](./n8n/youtube_viral_outlier_radar.json).
-2. In n8n, open a new workflow → click **`⋮` → Import from File**.
-3. Set your `APIFY_TOKEN` in the HTTP Request node's Bearer Auth credential and add your target YouTube channel handles (e.g., `@Apify`, `@lexfridman`).
-4. Connect the final node to **Slack, Telegram, Notion, Google Sheets, or OpenAI/Claude**!
+2. In n8n, open a new workflow and choose **Import from File**.
+3. Set `APIFY_TOKEN` in the HTTP Request node's Bearer Auth credential and add target channel handles (e.g., `@Apify`, `@lexfridman`).
+4. Connect the final node to Slack, Telegram, Notion, or Google Sheets.
 
 ---
 
-## 3. Claude Desktop / Cursor / Windsurf MCP Setup (`mcp/claude_cursor_mcp.json`)
-
-Add this to your MCP config so Claude or Cursor can autonomously extract YouTube transcripts, translate podcasts, search spoken quotes, and rank viral channel outliers:
+## 4. Claude Desktop / Cursor / Windsurf MCP Config (`mcp/claude_cursor_mcp.json`)
 
 ```json
 {
@@ -56,29 +95,19 @@ Add this to your MCP config so Claude or Cursor can autonomously extract YouTube
 
 ---
 
-## 4. Python Quickstart (`examples/python_viral_outliers.py`)
+## Measured Apify Cloud Benchmarks (`256 MB` Container)
 
-```bash
-pip install apify-client
-export APIFY_TOKEN="your_token_here"
-python examples/python_viral_outliers.py
-```
-
----
-
-## Measured Cloud Benchmarks
-
-| Workload | Time | Peak RAM | Result |
+| Workload | Time | Peak RAM | Verified Output |
 | :--- | :---: | :---: | :--- |
-| **50-Video Channel + Shorts + Transcripts + Quote Search** | **`21.3s`** | **`98.9 MB`** | `50/50` likes & dates, `416` matched quotes, Outlier scores up to `389.7×` |
-| **3h40m Mega-Podcast → Full Translation + SRT + 123 RAG Chunks + Markdown** | **`16.8s`** | **`83.7 MB`** | `55,202` translated words with exact timestamps preserved |
+| **50-Video Channel + Shorts + Transcripts + Quote Search** | **`21.3s`** | **`98.9 MB`** | `50/50` exact likes & publish dates, `416` quote timestamps, Outlier scores up to `389.72x` |
+| **3h40m Podcast (`41,600+` words) -> Translation + `.SRT` + 123 RAG Chunks + Markdown** | **`16.8s`** | **`83.7 MB`** | `55,202` translated words with exact timestamps preserved |
 | **Single-Video Minimal MCP / API Call** | **`0.47s`** | **`~65 MB`** | Full metadata, transcript, likes & publish date |
-| **Repeat Standby Hit (5-min LRU Cache)** | **`<10ms`** | Warm | Instant raw Markdown / SRT / VTT / JSON |
+| **Repeat Standby Request (5-Min LRU Cache)** | **`<10ms`** | Warm | Instant raw Markdown, `.SRT`, `.VTT`, or JSON |
 
 ---
 
-## Pricing & Links
+## Pricing & License
 
-- **Try free (`$5/mo` Apify Free Credit = ~2,500 videos):** [YouTube Transcripts, Shorts & Video Intel on Apify Store](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel)
-- **Transparent Tiered Pricing:** `$2.00` (Free) → `$1.80` (Bronze) → `$1.60` (Silver) → `$1.40` (Gold+) per 1,000 extracted videos. **Failed, private, or filtered-out videos are never charged (`$0`).**
-- **License:** MIT (Starter Kit & n8n Templates)
+- **Run on Apify Store (`$5/mo` Free Credit = ~2,500 videos):** [YouTube Transcripts, Shorts & Video Intel](https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel)
+- **All-Inclusive Tiered Pricing:** `$2.00` (Free) -> `$1.80` (Bronze) -> `$1.60` (Silver) -> `$1.40` (Gold+) per 1,000 extracted videos. Exact likes, dates, Shorts, translation, Viral Outliers, and Quote Search are all included with zero add-on fees. Failed, private, or filtered videos cost `$0`.
+- **License:** MIT
