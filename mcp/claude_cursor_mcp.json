@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "apify-youtube-intel": {
-      "url": "https://mcp.apify.com/?actors=contemporary_bluesky/youtube-fast-transcripts-intel",
+    "apexfetch-youtube-intel": {
+      "url": "https://mcp.apify.com/?actors=apexfetch/youtube-fast-transcripts-intel",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }
