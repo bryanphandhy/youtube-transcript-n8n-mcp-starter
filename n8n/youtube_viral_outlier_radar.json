@@ -1,0 +1,132 @@
+{
+  "name": "YouTube Viral Outlier & Transcript Quote Radar (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Weekly Channel Radar Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/contemporary_bluesky~youtube-fast-transcripts-intel/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://www.youtube.com/@Apify\"\n  ],\n  \"maxResults\": 30,\n  \"channelContentType\": \"videos_and_shorts\",\n  \"includeTranscript\": true,\n  \"preferredLanguages\": [\"en\"],\n  \"searchInTranscript\": [\"AI agent\", \"MCP\", \"workflow\"],\n  \"sortOutputBy\": \"outlier_desc\",\n  \"includeMarkdown\": true\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "apify-youtube-intel-2",
+      "name": "Extract YouTube Transcripts & Outliers (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-viral-1",
+              "leftValue": "={{ $json.outlierMultiplier }}",
+              "rightValue": 2.5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-outliers-3",
+      "name": "Keep Viral Outliers (>= 2.5x Median)",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst lines = items.slice(0, 10).map((it, i) => {\n  const d = it.json;\n  const topQuote = (d.matchedQuotes && d.matchedQuotes[0]) ? `\\n   Quote: \"${d.matchedQuotes[0].quote}\" (${d.matchedQuotes[0].url})` : '';\n  return `${i+1}. [${d.outlierMultiplier}x] ${d.title}\\n   Views: ${d.viewCount} (${d.viewsPerDay}/day) | Likes: ${d.likeCount} | ${d.url}${topQuote}`;\n});\nreturn [{ json: { outlierCount: items.length, digestText: `Top Viral YouTube Outliers (${items.length}):\\n\\n` + lines.join('\\n\\n') } }];"
+      },
+      "id": "format-digest-4",
+      "name": "Format Executive Digest (Connect to Slack/Telegram/Notion)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Weekly Channel Radar Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract YouTube Transcripts & Outliers (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract YouTube Transcripts & Outliers (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep Viral Outliers (>= 2.5x Median)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Viral Outliers (>= 2.5x Median)": {
+      "main": [
+        [
+          {
+            "node": "Format Executive Digest (Connect to Slack/Telegram/Notion)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
