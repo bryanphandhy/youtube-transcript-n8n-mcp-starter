@@ -17,7 +17,7 @@ import os
 from pathlib import Path
 from apify_client import ApifyClient
 
-ACTOR_ID = "contemporary_bluesky/youtube-fast-transcripts-intel"
+ACTOR_ID = "apexfetch/youtube-fast-transcripts-intel"
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
 
     token = os.getenv("APIFY_TOKEN")
     if not token:
-        raise SystemExit("Set APIFY_TOKEN first: https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel")
+        raise SystemExit("Set APIFY_TOKEN first: https://apify.com/apexfetch/youtube-fast-transcripts-intel")
     if not args.query and not args.channel:
         raise SystemExit("Pass either --query or --channel.")
 
@@ -68,16 +68,17 @@ def main() -> None:
         channel = item.get("channelName", "")
         views = item.get("viewCount") or 0
         published = item.get("publishedAt") or ""
-        outlier = item.get("outlierScore")
+        outlier = item.get("outlierMultiplier") or item.get("outlierScore")
         outlier_str = f" | Outlier: `{outlier}x`" if outlier else ""
+        ad_tag = " | `likelyPromotedAd`" if item.get("likelyPromotedAd") else ""
         lines.append(f"## [{title}]({url})")
-        lines.append(f"**Channel:** {channel} | **Views:** `{views:,}` | **Published:** `{published}`{outlier_str}")
+        lines.append(f"**Channel:** {channel} | **Views:** `{views:,}` | **Published:** `{published}`{outlier_str}{ad_tag}")
         lines.append("")
         for m in (item.get("matchedQuotes") or [])[:8]:
             ts = m.get("timestamp", "00:00")
-            jump = m.get("jumpUrl", url)
-            term = m.get("term", "")
-            snippet = (m.get("snippet") or "").replace("\n", " ").strip()
+            jump = m.get("url") or m.get("jumpUrl") or url
+            term = m.get("keyword") or m.get("term") or ""
+            snippet = (m.get("quote") or m.get("snippet") or "").replace("\n", " ").strip()
             lines.append(f"- **[{ts}]({jump})** (`{term}`): \"{snippet}\"")
         lines.append("")
 

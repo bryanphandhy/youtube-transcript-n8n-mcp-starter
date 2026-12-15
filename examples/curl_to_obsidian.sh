@@ -4,10 +4,10 @@
 
 set -euo pipefail
 URL="${1:-https://youtu.be/dQw4w9WgXcQ}"
-BASE="https://contemporary-bluesky--youtube-fast-transcripts-intel.apify.actor"
+BASE="https://apexfetch--youtube-fast-transcripts-intel.apify.actor"
 
 if [ -z "${APIFY_TOKEN:-}" ]; then
-  echo "Please export APIFY_TOKEN first (free $5/mo credit at https://apify.com)."
+  echo "Please export APIFY_TOKEN first (free \$5/mo credit at https://apify.com/apexfetch/youtube-fast-transcripts-intel)."
   exit 1
 fi
 

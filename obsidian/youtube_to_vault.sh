@@ -8,7 +8,7 @@ set -euo pipefail
 
 VIDEO_URL="${1:?Usage: $0 <youtube_url> [output_dir]}"
 OUT_DIR="${2:-./vault/raw}"
-: "${APIFY_TOKEN:?Set APIFY_TOKEN first (free \$5/mo tier at https://apify.com/contemporary_bluesky/youtube-fast-transcripts-intel)}"
+: "${APIFY_TOKEN:?Set APIFY_TOKEN first (free \$5/mo tier at https://apify.com/apexfetch/youtube-fast-transcripts-intel)}"
 
 mkdir -p "$OUT_DIR"
 
@@ -26,7 +26,7 @@ curl -fsSL \
   --get \
   --data-urlencode "url=$VIDEO_URL" \
   --data-urlencode "format=md" \
-  "https://contemporary-bluesky--youtube-fast-transcripts-intel.apify.actor/extract" \
+  "https://apexfetch--youtube-fast-transcripts-intel.apify.actor/extract" \
   -o "$OUT_FILE"
 
 echo "Saved $(wc -c < "$OUT_FILE") bytes to $OUT_FILE"

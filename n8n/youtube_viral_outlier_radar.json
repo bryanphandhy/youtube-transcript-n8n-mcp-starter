@@ -21,7 +21,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/contemporary_bluesky~youtube-fast-transcripts-intel/run-sync-get-dataset-items",
+        "url": "https://api.apify.com/v2/acts/apexfetch~youtube-fast-transcripts-intel/run-sync-get-dataset-items",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -65,13 +65,22 @@
                 "type": "number",
                 "operation": "gte"
               }
+            },
+            {
+              "id": "cond-organic-2",
+              "leftValue": "={{ Boolean($json.likelyPromotedAd) }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
             }
           ],
           "combinator": "and"
         }
       },
       "id": "filter-outliers-3",
-      "name": "Keep Viral Outliers (>= 2.5x Median)",
+      "name": "Keep Organic Viral Outliers (>= 2.5x, Non-Promoted)",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
       "position": [740, 300]
@@ -103,14 +112,14 @@
       "main": [
         [
           {
-            "node": "Keep Viral Outliers (>= 2.5x Median)",
+            "node": "Keep Organic Viral Outliers (>= 2.5x, Non-Promoted)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Keep Viral Outliers (>= 2.5x Median)": {
+    "Keep Organic Viral Outliers (>= 2.5x, Non-Promoted)": {
       "main": [
         [
           {

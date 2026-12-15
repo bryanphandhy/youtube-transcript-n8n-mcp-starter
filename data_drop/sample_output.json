@@ -1,5 +1,91 @@
 [
   {
+    "videoId": "e6My6S_QFJk",
+    "url": "https://www.youtube.com/watch?v=e6My6S_QFJk",
+    "title": "I Built a LinkedIn Lead Scraper with Claude Code + Apify",
+    "channelName": "Apify",
+    "channelId": "UCTgwcoeGGKmZ3zzCXN2qo_A",
+    "subscriberCountText": "48.5 thousand subscribers",
+    "isShorts": false,
+    "viewCount": 3655,
+    "likeCount": 25,
+    "commentCountText": null,
+    "engagementRatePct": 0.684,
+    "ageDays": 54.6,
+    "viewsPerDay": 66.9,
+    "durationSeconds": 301,
+    "durationFormatted": "05:01",
+    "publishedAt": "2026-10-21",
+    "transcriptStatus": "ok",
+    "transcriptLanguage": "en",
+    "transcriptWordCount": 1025,
+    "channelMedianViews": 656,
+    "outlierMultiplier": 5.57,
+    "isViralOutlier": true,
+    "likelyPromotedAd": false,
+    "promotedAdReason": null,
+    "matchedQuotesCount": 7,
+    "matchedQuotes": [
+      {
+        "keyword": "Actor",
+        "startSeconds": 23.08,
+        "timestamp": "00:23",
+        "url": "https://youtu.be/e6My6S_QFJk?t=23",
+        "quote": "workflow I created with Claude Code, an Agent Skill, and an Apify Actor that will convert LinkedIn engagement into a"
+      },
+      {
+        "keyword": "Actor",
+        "startSeconds": 123.8,
+        "timestamp": "02:03",
+        "url": "https://youtu.be/e6My6S_QFJk?t=123",
+        "quote": "so, after I created the target list of accounts, I created an Apify actor that allows me to scrape the posts and the"
+      }
+    ]
+  },
+  {
+    "videoId": "AmPwi9TLxOk",
+    "url": "https://www.youtube.com/watch?v=AmPwi9TLxOk",
+    "title": "How to Scrape Instagram Reels Data (2026 Tutorial)",
+    "channelName": "Apify",
+    "channelId": "UCTgwcoeGGKmZ3zzCXN2qo_A",
+    "subscriberCountText": "48.5 thousand subscribers",
+    "isShorts": false,
+    "viewCount": 3184,
+    "likeCount": 23,
+    "commentCountText": "3",
+    "engagementRatePct": 0.722,
+    "ageDays": 65.6,
+    "viewsPerDay": 48.5,
+    "durationSeconds": 307,
+    "durationFormatted": "05:07",
+    "publishedAt": "2026-10-10",
+    "transcriptStatus": "ok",
+    "transcriptLanguage": "en-GB",
+    "transcriptWordCount": 953,
+    "channelMedianViews": 656,
+    "outlierMultiplier": 4.85,
+    "isViralOutlier": true,
+    "likelyPromotedAd": false,
+    "promotedAdReason": null,
+    "matchedQuotesCount": 9,
+    "matchedQuotes": [
+      {
+        "keyword": "AI",
+        "startSeconds": 23.32,
+        "timestamp": "00:23",
+        "url": "https://youtu.be/AmPwi9TLxOk?t=23",
+        "quote": "shares, media, even a transcript, no Instagram login needed. You can also reach it from an AI agent, connect Apify MCP server to Claude, ChatGPT, or your editor,"
+      },
+      {
+        "keyword": "MCP",
+        "startSeconds": 25.81,
+        "timestamp": "00:25",
+        "url": "https://youtu.be/AmPwi9TLxOk?t=25",
+        "quote": "You can also reach it from an AI agent, connect Apify MCP server to Claude, ChatGPT, or your editor, and the prompt in the description pulls this same data for you."
+      }
+    ]
+  },
+  {
     "videoId": "jBzXXZpDkf4",
     "url": "https://www.youtube.com/watch?v=jBzXXZpDkf4",
     "title": "Every agent needs proper tools | Equip your AI on Apify",
@@ -21,7 +107,11 @@
     "transcriptWordCount": 7,
     "channelMedianViews": 656,
     "outlierMultiplier": 389.72,
-    "isViralOutlier": true
+    "isViralOutlier": false,
+    "likelyPromotedAd": true,
+    "promotedAdReason": "very_low_like_rate (0.012% across 255,655 views)",
+    "matchedQuotesCount": 0,
+    "matchedQuotes": []
   },
   {
     "videoId": "cEXeBA42_3c",
@@ -45,40 +135,53 @@
     "transcriptWordCount": 6,
     "channelMedianViews": 656,
     "outlierMultiplier": 278.01,
-    "isViralOutlier": true
+    "isViralOutlier": false,
+    "likelyPromotedAd": true,
+    "promotedAdReason": "very_low_like_rate (0.066% across 182,374 views)",
+    "matchedQuotesCount": 0,
+    "matchedQuotes": []
   },
   {
-    "videoId": "e6My6S_QFJk",
-    "url": "https://www.youtube.com/watch?v=e6My6S_QFJk",
-    "title": "I Built a LinkedIn Lead Scraper with Claude Code + Apify",
+    "videoId": "t8FRdV59hmg",
+    "url": "https://www.youtube.com/watch?v=t8FRdV59hmg",
+    "title": "There’s an Actor for That │ 100,000+ Tools on Apify Store",
     "channelName": "Apify",
     "channelId": "UCTgwcoeGGKmZ3zzCXN2qo_A",
     "subscriberCountText": "48.5 thousand subscribers",
     "isShorts": false,
-    "viewCount": 3655,
-    "likeCount": 25,
-    "engagementRatePct": 0.684,
-    "ageDays": 54.6,
-    "viewsPerDay": 66.9,
-    "durationSeconds": 301,
-    "durationFormatted": "05:01",
-    "publishedAt": "2026-10-21",
-    "chapters": [
-      { "title": "Introduction", "startSeconds": 0, "startFormatted": "00:00", "url": "https://youtu.be/e6My6S_QFJk?t=0" },
-      { "title": "Finding creators your ICP already follows", "startSeconds": 29, "startFormatted": "00:29", "url": "https://youtu.be/e6My6S_QFJk?t=29" },
-      { "title": "Running the whole thing from Claude Code", "startSeconds": 211, "startFormatted": "03:31", "url": "https://youtu.be/e6My6S_QFJk?t=211" }
-    ],
+    "viewCount": 3631,
+    "likeCount": 7,
+    "commentCountText": "1",
+    "engagementRatePct": 0.193,
+    "ageDays": 76.6,
+    "viewsPerDay": 47.4,
+    "durationSeconds": 27,
+    "durationFormatted": "00:27",
+    "publishedAt": "2026-09-29",
     "transcriptStatus": "ok",
     "transcriptLanguage": "en",
-    "transcriptWordCount": 1025,
-    "wordsPerMinute": 204.3,
-    "matchedQuotesCount": 7,
-    "matchedQuotes": [
-      { "keyword": "Actor", "startSeconds": 23.08, "timestamp": "00:23", "url": "https://youtu.be/e6My6S_QFJk?t=23", "quote": "workflow I created with Claude Code, an Agent Skill, and an Apify Actor that will convert LinkedIn engagement into a" },
-      { "keyword": "AI", "startSeconds": 230.08, "timestamp": "03:50", "url": "https://youtu.be/e6My6S_QFJk?t=230", "quote": "LinkedIn creators here posting about go to market, AI, and lead gen..." }
-    ],
+    "transcriptWordCount": 82,
     "channelMedianViews": 656,
-    "outlierMultiplier": 5.57,
-    "isViralOutlier": true
+    "outlierMultiplier": 5.54,
+    "isViralOutlier": false,
+    "likelyPromotedAd": true,
+    "promotedAdReason": "short_landscape_promo_pattern (27s, 0.193% like rate across 3,631 views)",
+    "matchedQuotesCount": 5,
+    "matchedQuotes": [
+      {
+        "keyword": "AI",
+        "startSeconds": 0,
+        "timestamp": "00:00",
+        "url": "https://youtu.be/t8FRdV59hmg?t=0",
+        "quote": "Your AI isn't smart if it doesn't have context. Apify gives it context from the"
+      },
+      {
+        "keyword": "Actor",
+        "startSeconds": 6.92,
+        "timestamp": "00:06",
+        "url": "https://youtu.be/t8FRdV59hmg?t=6",
+        "quote": "entire open web live through thousands of ready-made actors. Need a list of top influencers by tomorrow? There's an"
+      }
+    ]
   }
 ]
