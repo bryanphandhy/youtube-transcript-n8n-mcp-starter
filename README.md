@@ -1,5 +1,7 @@
 # YouTube Transcripts, Viral Outliers & Quote Search: n8n, MCP, GEO & Obsidian Starter Kit
 
+> **1-Command AI Agent Plugin (Claude Code, Cursor, Gemini CLI & `skills.sh`):** Install all ApexFetch Actors at once via [`bryanphandhy/apexfetch-agent-tools`](https://github.com/bryanphandhy/apexfetch-agent-tools) (`npx skills add bryanphandhy/apexfetch-agent-tools` or `gemini extensions install https://github.com/bryanphandhy/apexfetch-agent-tools`).
+
 Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into structured Obsidian/NotebookLM Markdown, translated `.SRT`/`.VTT` subtitles (130+ languages), sentence-aware RAG chunks, clickable spoken-quote timestamps, and VidIQ-style Viral Outlier scores.
 
 <p align="center">
