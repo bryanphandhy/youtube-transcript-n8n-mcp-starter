@@ -1,4 +1,6 @@
 # YouTube Transcripts, Viral Outliers & Quote Search: n8n, MCP, GEO & Obsidian Starter Kit
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bryanphandhy-youtube-transcript-n8n-mcp-starter-69b24487/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bryanphandhy-youtube-transcript-n8n-mcp-starter-69b24487)
+
 
 Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into structured Obsidian/NotebookLM Markdown, translated `.SRT`/`.VTT` subtitles (130+ languages), sentence-aware RAG chunks, clickable spoken-quote timestamps, and VidIQ-style Viral Outlier scores.
 
