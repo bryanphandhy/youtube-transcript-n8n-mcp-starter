@@ -10,6 +10,7 @@ Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into str
 
 Powered by [**YouTube Transcripts & Shorts Scraper on Apify Store**](https://apify.com/apexfetch/youtube-fast-transcripts-intel) (256 MB RAM container, 50 channel videos + transcripts + exact likes & publish dates in `21.3s`, 3h40m podcast translated to `.SRT` + Markdown + 123 RAG chunks in `16.8s`, and `$0` charged on failed, private, or filtered videos). Apify's free plan includes `$5/month` credit (~2,500 videos/month free to test).
 
+- **Also Available as Standard REST APIs (Sub-Second Edge-Cached JSON):** [RapidAPI (`YouTube`, `Instagram Reels`, `TikTok` Transcript APIs)](https://rapidapi.com/search/ApexFetch) · [ZylaLabs (+ MCP)](https://zylalabs.com/api-marketplace/natural+language+processing+%28nlp%29/youtube+transcript+captions+quote+search+api/16720) · [api.market](https://api.market/store/apexfetch)
 - **60-Second Live Walkthrough (YouTube):** [Watch 50 Videos + Shorts Scanned in 21.3s](https://www.youtube.com/watch?v=_wmToAV1i-8) ([Shorts](https://www.youtube.com/shorts/_wmToAV1i-8))
 - **Full Benchmark Deep-Dive (Medium):** [I Scanned 50 @Apify YouTube Videos in 21 Seconds (98.9 MB RAM) — Here’s What Actually Went Viral](https://medium.com/@bryanphandhy/i-scanned-50-apify-youtube-videos-in-21-seconds-98-9-mb-ram-heres-what-actually-went-viral-48ca8877e6d3)
 - **Open 50-Video Benchmark Dataset (Hugging Face, MIT):** [bryanphandhy/youtube-viral-outliers-transcripts-benchmark](https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark)
@@ -108,14 +109,14 @@ Monitor competitor channels weekly, flag organic breakout videos (`>= 2.5x` abov
 | **50-Video Channel + Shorts + Transcripts + Quote Search** | **`21.3s`** | **`98.9 MB`** | `50/50` exact likes & publish dates, `416` quote timestamps, organic outlier ranking + `likelyPromotedAd` filtering |
 | **3h40m Podcast (`41,600+` words) -> Translation + `.SRT` + 123 RAG Chunks + Markdown** | **`16.8s`** | **`83.7 MB`** | `55,202` translated words with exact timestamps preserved |
 | **Single-Video Minimal MCP / API Call** | **`0.47s`** | **`~65 MB`** | Full metadata, transcript, likes & publish date |
-| **Repeat Standby Request (5-Min LRU Cache)** | **`<10ms`** | Warm | Instant raw Markdown, `.SRT`, `.VTT`, or JSON |
+| **Repeat Standby Request (Edge / LRU Cache)** | **`<200ms`** | Warm | Instant raw Markdown, `.SRT`, `.VTT`, or JSON |
 
 ---
 
 ## Pricing & License
 
 - **Run on Apify Store (`$5/mo` Free Credit = ~2,500 videos):** [YouTube Transcripts, Shorts & Video Intel](https://apify.com/apexfetch/youtube-fast-transcripts-intel)
-- **All-Inclusive Tiered Pricing:** `$2.00` (Free) -> `$1.80` (Bronze) -> `$1.60` (Silver) -> `$1.40` (Gold+) per 1,000 extracted videos. Exact likes, dates, Shorts, translation, Viral Outliers (with `likelyPromotedAd` filtering), and Quote Search are all included with zero add-on fees. Failed, private, or filtered videos cost `$0`.
+- **Run via REST API (Freemium):** [RapidAPI (`YouTube`, `Instagram Reels`, `TikTok` Transcript APIs)](https://rapidapi.com/search/ApexFetch) · [ZylaLabs](https://zylalabs.com/api-marketplace/natural+language+processing+%28nlp%29/youtube+transcript+captions+quote+search+api/16720) · [api.market](https://api.market/store/apexfetch)
 - **Unified AI Agent Plugin (Claude Code / Cursor / Gemini CLI / Codex):** [github.com/bryanphandhy/apexfetch-agent-tools](https://github.com/bryanphandhy/apexfetch-agent-tools)
-- **More 256 MB Actors by ApexFetch Studio:** [Meta Ad Library Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper) · [Google Ads Transparency Scraper](https://apify.com/apexfetch/google-ads-transparency-scraper) · [LinkedIn Ad Library Scraper](https://apify.com/apexfetch/linkedin-ad-library-scraper) · [B2B Website Leads & Email Enricher](https://apify.com/apexfetch/b2b-website-leads-contact-enricher)
+- **More 256 MB Actors by ApexFetch Studio:** [Meta Ad Library Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper) · [Google Ads Transparency Scraper](https://apify.com/apexfetch/google-ads-transparency-scraper) · [B2B Website Leads & Email Enricher](https://apify.com/apexfetch/b2b-website-leads-contact-enricher)
 - **License:** MIT
