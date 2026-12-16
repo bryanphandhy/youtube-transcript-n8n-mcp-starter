@@ -1,0 +1,127 @@
+{
+  "name": "Weekly YouTube Organic Viral Outliers & Spoken Quote Radar (Official Apify Node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (2 Minutes)\n1. Install the official **Apify** community node (`@apify/n8n-nodes-apify`) or use n8n Cloud.\n2. Add your **Apify API** credential (free `$5/mo` tier covers ~2,500 videos: https://apify.com/apexfetch/youtube-fast-transcripts-intel).\n3. Edit target channel handles (`@Apify`, competitors) and spoken keywords (`AI agent`, `MCP`).\n4. Connect the final **Format Digest** node to Slack, Telegram, Notion, or Google Sheets.\n\n**Built-in ad filter:** Paid TrueView ads (`likelyPromotedAd: true`) are automatically excluded so only genuine organic viral hits trigger alerts.",
+        "height": 280,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-setup-yt",
+      "name": "Sticky Note — Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 40]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "sched-yt-1",
+      "name": "Weekly Channel Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 380]
+    },
+    {
+      "parameters": {
+        "resource": "actor",
+        "operation": "run",
+        "actorId": "apexfetch/youtube-fast-transcripts-intel",
+        "customBody": "{\n  \"urls\": [\n    \"https://www.youtube.com/@Apify\"\n  ],\n  \"maxResults\": 30,\n  \"channelContentType\": \"videos_and_shorts\",\n  \"includeTranscript\": true,\n  \"preferredLanguages\": [\n    \"en\"\n  ],\n  \"searchInTranscript\": [\n    \"AI agent\",\n    \"MCP\",\n    \"workflow\"\n  ],\n  \"sortOutputBy\": \"outlier_desc\",\n  \"includeMarkdown\": true\n}",
+        "memory": 256,
+        "waitForFinish": 180
+      },
+      "id": "apify-run-yt-2",
+      "name": "Run YouTube Outliers & Transcripts (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [440, 380]
+    },
+    {
+      "parameters": {
+        "resource": "dataset",
+        "operation": "getItems",
+        "datasetId": "={{ $json.defaultDatasetId }}"
+      },
+      "id": "apify-ds-yt-3",
+      "name": "Get Dataset Items (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [700, 380]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.outlierMultiplier }}",
+              "rightValue": 2.5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ Boolean($json.likelyPromotedAd) }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-yt-4",
+      "name": "Keep Organic Viral Outliers (>= 2.5x, Non-Promoted)",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [960, 380]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst lines = items.slice(0, 10).map((it, i) => {\n  const d = it.json;\n  const q = (d.matchedQuotes && d.matchedQuotes[0]) ? `\\n   Quote [${d.matchedQuotes[0].timestamp}]: \"${d.matchedQuotes[0].quote}\" (${d.matchedQuotes[0].url})` : '';\n  return `${i+1}. [${d.outlierMultiplier}x] ${d.title}\\n   Views: ${d.viewCount} (${d.viewsPerDay}/day) | Likes: ${d.likeCount} (${d.engagementRatePct}%) | ${d.url}${q}`;\n});\nreturn [{ json: { organicOutlierCount: items.length, markdownDigest: `## Top Organic YouTube Viral Outliers (${items.length})\\n\\n` + lines.join('\\n\\n') } }];"
+      },
+      "id": "code-yt-5",
+      "name": "Format Weekly Digest (Route to Slack/Notion)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1220, 380]
+    }
+  ],
+  "connections": {
+    "Weekly Channel Trigger": {
+      "main": [[{"node": "Run YouTube Outliers & Transcripts (Apify)", "type": "main", "index": 0}]]
+    },
+    "Run YouTube Outliers & Transcripts (Apify)": {
+      "main": [[{"node": "Get Dataset Items (Apify)", "type": "main", "index": 0}]]
+    },
+    "Get Dataset Items (Apify)": {
+      "main": [[{"node": "Keep Organic Viral Outliers (>= 2.5x, Non-Promoted)", "type": "main", "index": 0}]]
+    },
+    "Keep Organic Viral Outliers (>= 2.5x, Non-Promoted)": {
+      "main": [[{"node": "Format Weekly Digest (Route to Slack/Notion)", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
