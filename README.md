@@ -1,6 +1,6 @@
 # YouTube Transcripts, Viral Outliers & Quote Search: n8n, MCP, GEO & Obsidian Starter Kit
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bryanphandhy-youtube-transcript-n8n-mcp-starter-69b24487/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bryanphandhy-youtube-transcript-n8n-mcp-starter-69b24487)
-
+[![Free Live Sandbox](https://img.shields.io/badge/ApexFetch.cv-Free%20Live%20Sandbox-38bdf8?style=flat-square)](https://apexfetch.cv/tools/youtube-transcript.html)
 
 Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into structured Obsidian/NotebookLM Markdown, translated `.SRT`/`.VTT` subtitles (130+ languages), sentence-aware RAG chunks, clickable spoken-quote timestamps, and VidIQ-style Viral Outlier scores.
 
@@ -10,7 +10,8 @@ Turn any YouTube video, Short, channel, playlist, or multi-hour podcast into str
 
 Powered by [**YouTube Transcripts & Shorts Scraper on Apify Store**](https://apify.com/apexfetch/youtube-fast-transcripts-intel) (256 MB RAM container, 50 channel videos + transcripts + exact likes & publish dates in `21.3s`, 3h40m podcast translated to `.SRT` + Markdown + 123 RAG chunks in `16.8s`, and `$0` charged on failed, private, or filtered videos). Apify's free plan includes `$5/month` credit (~2,500 videos/month free to test).
 
-- **Also Available as Standard REST APIs (Sub-Second Edge-Cached JSON):** [RapidAPI (`YouTube`, `Instagram Reels`, `TikTok` Transcript APIs)](https://rapidapi.com/search/ApexFetch) · [ZylaLabs (+ MCP)](https://zylalabs.com/api-marketplace/natural+language+processing+%28nlp%29/youtube+transcript+captions+quote+search+api/16720) · [api.market](https://api.market/store/apexfetch)
+- **Try Free Online (No Login):** [ApexFetch.cv YouTube Transcript Extractor](https://apexfetch.cv/tools/youtube-transcript.html) | [YouTube API Comparison Guide](https://apexfetch.cv/alternatives/youtube-transcript-api.html)
+- **Also Available as Standard REST APIs (Sub-Second Edge-Cached JSON):** [RapidAPI (`YouTube`, `Instagram Reels`, `TikTok` Transcript APIs)](https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance) · [ZylaLabs (+ MCP)](https://zylalabs.com/api-marketplace/natural+language+processing+%28nlp%29/youtube+transcript+captions+quote+search+api/16720) · [api.market](https://api.market/store/apexfetch)
 - **60-Second Live Walkthrough (YouTube):** [Watch 50 Videos + Shorts Scanned in 21.3s](https://www.youtube.com/watch?v=_wmToAV1i-8) ([Shorts](https://www.youtube.com/shorts/_wmToAV1i-8))
 - **Full Benchmark Deep-Dive (Medium):** [I Scanned 50 @Apify YouTube Videos in 21 Seconds (98.9 MB RAM) — Here’s What Actually Went Viral](https://medium.com/@bryanphandhy/i-scanned-50-apify-youtube-videos-in-21-seconds-98-9-mb-ram-heres-what-actually-went-viral-48ca8877e6d3)
 - **Open 50-Video Benchmark Dataset (Hugging Face, MIT):** [bryanphandhy/youtube-viral-outliers-transcripts-benchmark](https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark)
@@ -115,8 +116,9 @@ Monitor competitor channels weekly, flag organic breakout videos (`>= 2.5x` abov
 
 ## Pricing & License
 
+- **Free No-Login Sandbox:** [ApexFetch.cv YouTube Transcript Tool](https://apexfetch.cv/tools/youtube-transcript.html)
 - **Run on Apify Store (`$5/mo` Free Credit = ~2,500 videos):** [YouTube Transcripts, Shorts & Video Intel](https://apify.com/apexfetch/youtube-fast-transcripts-intel)
-- **Run via REST API (Freemium):** [RapidAPI (`YouTube`, `Instagram Reels`, `TikTok` Transcript APIs)](https://rapidapi.com/search/ApexFetch) · [ZylaLabs](https://zylalabs.com/api-marketplace/natural+language+processing+%28nlp%29/youtube+transcript+captions+quote+search+api/16720) · [api.market](https://api.market/store/apexfetch)
+- **Run via REST API (Freemium):** [RapidAPI (`YouTube`, `Instagram Reels`, `TikTok` Transcript APIs)](https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance) · [ZylaLabs](https://zylalabs.com/api-marketplace/natural+language+processing+%28nlp%29/youtube+transcript+captions+quote+search+api/16720) · [api.market](https://api.market/store/apexfetch)
 - **Unified AI Agent Plugin (Claude Code / Cursor / Gemini CLI / Codex):** [github.com/bryanphandhy/apexfetch-agent-tools](https://github.com/bryanphandhy/apexfetch-agent-tools)
 - **More 256 MB Actors by ApexFetch Studio:** [Meta Ad Library Scraper](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper) · [Google Ads Transparency Scraper](https://apify.com/apexfetch/google-ads-transparency-scraper) · [B2B Website Leads & Email Enricher](https://apify.com/apexfetch/b2b-website-leads-contact-enricher)
 - **License:** MIT
